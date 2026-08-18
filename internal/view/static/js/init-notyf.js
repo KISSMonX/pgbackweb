@@ -15,16 +15,32 @@ export function initNotyf() {
 
   window.toaster = {
     success: (message) => {
-      toastQueue.push({ type: "success", message, config: toastCfg });
+      toastQueue.push({
+        type: "success",
+        message: window.pbwTranslate(message),
+        config: toastCfg,
+      });
     },
     error: (message) => {
-      toastQueue.push({ type: "error", message, config: toastCfg });
+      toastQueue.push({
+        type: "error",
+        message: window.pbwTranslate(message),
+        config: toastCfg,
+      });
     },
     successInfinite: (message) => {
-      toastQueue.push({ type: "success", message, config: infiniteToastCfg });
+      toastQueue.push({
+        type: "success",
+        message: window.pbwTranslate(message),
+        config: infiniteToastCfg,
+      });
     },
     errorInfinite: (message) => {
-      toastQueue.push({ type: "error", message, config: infiniteToastCfg });
+      toastQueue.push({
+        type: "error",
+        message: window.pbwTranslate(message),
+        config: infiniteToastCfg,
+      });
     },
   };
 
@@ -38,16 +54,32 @@ export function initNotyf() {
     toastQueue = [];
 
     window.toaster.success = (message) => {
-      notyf.open({ type: "success", message, ...toastCfg });
+      notyf.open({
+        type: "success",
+        message: window.pbwTranslate(message),
+        ...toastCfg,
+      });
     };
     window.toaster.error = (message) => {
-      notyf.open({ type: "error", message, ...toastCfg });
+      notyf.open({
+        type: "error",
+        message: window.pbwTranslate(message),
+        ...toastCfg,
+      });
     };
     window.toaster.successInfinite = (message) => {
-      notyf.open({ type: "success", message, ...infiniteToastCfg });
+      notyf.open({
+        type: "success",
+        message: window.pbwTranslate(message),
+        ...infiniteToastCfg,
+      });
     };
     window.toaster.errorInfinite = (message) => {
-      notyf.open({ type: "error", message, ...infiniteToastCfg });
+      notyf.open({
+        type: "error",
+        message: window.pbwTranslate(message),
+        ...infiniteToastCfg,
+      });
     };
   });
 }

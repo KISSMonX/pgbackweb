@@ -1,7 +1,7 @@
 export function initHTMX() {
   const triggers = {
     ctm_alert: function (evt) {
-      const message = decodeURIComponent(evt.detail.value);
+      const message = window.pbwTranslate(decodeURIComponent(evt.detail.value));
       window.customAlert(message);
     },
     ctm_alert_with_refresh: function (evt) {
@@ -16,7 +16,7 @@ export function initHTMX() {
       if (parts.length !== 2) {
         return;
       }
-      const message = parts[0];
+      const message = window.pbwTranslate(parts[0]);
       const url = parts[1];
 
       window.customAlert(message).then(() => {
@@ -24,19 +24,19 @@ export function initHTMX() {
       });
     },
     ctm_toast_success: function (evt) {
-      const message = decodeURIComponent(evt.detail.value);
+      const message = window.pbwTranslate(decodeURIComponent(evt.detail.value));
       toaster.success(message);
     },
     ctm_toast_error: function (evt) {
-      const message = decodeURIComponent(evt.detail.value);
+      const message = window.pbwTranslate(decodeURIComponent(evt.detail.value));
       toaster.error(message);
     },
     ctm_toast_success_infinite: function (evt) {
-      const message = decodeURIComponent(evt.detail.value);
+      const message = window.pbwTranslate(decodeURIComponent(evt.detail.value));
       toaster.successInfinite(message);
     },
     ctm_toast_error_infinite: function (evt) {
-      const message = decodeURIComponent(evt.detail.value);
+      const message = window.pbwTranslate(decodeURIComponent(evt.detail.value));
       toaster.errorInfinite(message);
     },
   };
@@ -50,9 +50,11 @@ export function initHTMX() {
     if (!e.detail.target.hasAttribute("hx-confirm")) return;
 
     e.preventDefault();
-    window.customConfirm(e.detail.question).then(function (result) {
-      if (result.isConfirmed) e.detail.issueRequest(true);
-    });
+    window
+      .customConfirm(window.pbwTranslate(e.detail.question))
+      .then(function (result) {
+        if (result.isConfirmed) e.detail.issueRequest(true);
+      });
   });
 
   // This fixes this issue:

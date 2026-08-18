@@ -34,6 +34,11 @@ func Auth(params AuthParams) nodx.Node {
 			),
 			nodx.Div(
 				nodx.Class("flex justify-start space-x-2 items-center"),
+				component.ChangeLanguageButton(component.ChangeLanguageButtonParams{
+					Position:    component.DropdownPositionTop,
+					AlignsToEnd: false,
+					Size:        component.SizeMd,
+				}),
 				component.ChangeThemeButton(component.ChangeThemeButtonParams{
 					Position:    component.DropdownPositionTop,
 					AlignsToEnd: false,
