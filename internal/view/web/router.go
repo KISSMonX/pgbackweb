@@ -16,6 +16,8 @@ import (
 func MountRouter(
 	parent *echo.Group, mids *middleware.Middleware, servs *service.Service,
 ) {
+	parent.POST("/language", setLanguageHandler)
+
 	// GET / -> Handle the root path redirects
 	parent.GET("", func(c echo.Context) error {
 		ctx := c.Request().Context()

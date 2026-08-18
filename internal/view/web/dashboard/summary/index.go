@@ -116,9 +116,9 @@ func indexPage(
 					new Chart(document.getElementById('`+chartID+`'), {
 						type: 'doughnut',
 						data: {
-							labels: [`+labels+`],
+							labels: [`+labels+`].map(window.pbwTranslate),
 							datasets: [{
-								label: '`+chartData.Label+`',
+								label: window.pbwTranslate('`+chartData.Label+`'),
 								data: [`+data+`],
 								backgroundColor: [`+bgColors+`],
 								borderColor: 'rgba(0, 0, 0, 0)',

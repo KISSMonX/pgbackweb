@@ -24,6 +24,13 @@ func (m *nokRenderer) Render(w io.Writer) error {
 	return errors.New("render nok")
 }
 
+type htmlRenderer struct{}
+
+func (m *htmlRenderer) Render(w io.Writer) error {
+	_, err := w.Write([]byte(`<html lang="en"><body></body></html>`))
+	return err
+}
+
 func TestRenderNodx(t *testing.T) {
 	// Setup renderer mocks
 	okRendererIns := new(okRenderer)
@@ -51,6 +58,31 @@ func TestRenderNodx(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, http.StatusInternalServerError, rec.Code)
 		assert.Equal(t, "render nok", rec.Body.String())
+	})
+
+	t.Run("Defaults HTML language to Chinese", func(t *testing.T) {
+		e := echo.New()
+		req := httptest.NewRequest(http.MethodGet, "/", nil)
+		rec := httptest.NewRecorder()
+		c := e.NewContext(req, rec)
+
+		err := RenderNodx(c, http.StatusOK, new(htmlRenderer))
+		assert.NoError(t, err)
+		assert.Equal(t, "zh-CN", rec.Header().Get("Content-Language"))
+		assert.Contains(t, rec.Body.String(), `lang="zh-CN"`)
+	})
+
+	t.Run("Uses language cookie", func(t *testing.T) {
+		e := echo.New()
+		req := httptest.NewRequest(http.MethodGet, "/", nil)
+		req.AddCookie(&http.Cookie{Name: "pbw_language", Value: "en"})
+		rec := httptest.NewRecorder()
+		c := e.NewContext(req, rec)
+
+		err := RenderNodx(c, http.StatusOK, new(htmlRenderer))
+		assert.NoError(t, err)
+		assert.Equal(t, "en", rec.Header().Get("Content-Language"))
+		assert.Contains(t, rec.Body.String(), `lang="en"`)
 	})
 }
 

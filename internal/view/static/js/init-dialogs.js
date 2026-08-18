@@ -24,6 +24,7 @@ export function initDialogs() {
    */
   function showDialog(text, isConfirm) {
     return new Promise((resolve) => {
+      text = window.pbwTranslate(text);
       const dialogId = "dialog-" + Date.now();
       const container = createDialog(dialogId, text, isConfirm, resolve);
       document.body.appendChild(container);
@@ -77,8 +78,8 @@ export function initDialogs() {
       <div class="flex justify-center gap-3">
         ${
           isConfirm
-            ? '<button class="btn btn-error" data-action="cancel">Cancel</button><button class="btn btn-primary" data-action="confirm">Confirm</button>'
-            : '<button class="btn btn-primary" data-action="ok">Okay</button>'
+            ? `<button class="btn btn-error" data-action="cancel">${window.pbwTranslate("Cancel")}</button><button class="btn btn-primary" data-action="confirm">${window.pbwTranslate("Confirm")}</button>`
+            : `<button class="btn btn-primary" data-action="ok">${window.pbwTranslate("Okay")}</button>`
         }
       </div>
     `;
